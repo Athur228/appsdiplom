@@ -13,7 +13,7 @@ export default function AddTransactionFab() {
         sx={{
           position: 'fixed',
           bottom: 76,
-          right: 'calc(50% - 240px + 16px)',
+          left: 'calc(50% - 240px + 16px)',
           zIndex: 1300,
         }}
       >

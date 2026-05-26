@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  Box, Typography, Card, CardContent, List, ListItem, ListItemText,
+  Box, Typography, Card, CardContent, List, ListItem, ListItemButton, ListItemText,
   ListItemIcon, ListItemSecondaryAction, Switch, IconButton, Button,
   Dialog, DialogTitle, DialogContent, DialogActions, TextField,
   Stack, Divider, FormControl, InputLabel, Select, MenuItem, Chip,
@@ -206,10 +206,10 @@ export default function Settings() {
         <Card>
           <CardContent sx={{ p: '0 !important' }}>
             <List disablePadding>
-              <ListItem button onClick={handleExport}>
+              <ListItemButton onClick={handleExport}>
                 <ListItemIcon><FileDownloadIcon color="primary" /></ListItemIcon>
                 <ListItemText primary="Экспорт в CSV" secondary="Скачать историю операций" />
-              </ListItem>
+              </ListItemButton>
             </List>
           </CardContent>
         </Card>
@@ -218,20 +218,18 @@ export default function Settings() {
         <Card>
           <CardContent sx={{ p: '0 !important' }}>
             <List disablePadding>
-              <ListItem button onClick={() => { setPinDialog(true); setPinStep(0); setNewPin(''); setConfirmPin(''); }}>
+              <ListItemButton onClick={() => { setPinDialog(true); setPinStep(0); setNewPin(''); setConfirmPin(''); }}>
                 <ListItemIcon><LockIcon color="primary" /></ListItemIcon>
                 <ListItemText
                   primary="PIN-код"
                   secondary={pin ? 'Защита включена — нажмите для изменения' : 'Защита не включена'}
                 />
                 {pin && (
-                  <ListItemSecondaryAction>
-                    <Button size="small" color="error" onClick={e => { e.stopPropagation(); dispatch({ type: 'SET_PIN', payload: null }); setSnack('PIN удалён'); }}>
-                      Удалить
-                    </Button>
-                  </ListItemSecondaryAction>
+                  <Button size="small" color="error" onClick={e => { e.stopPropagation(); dispatch({ type: 'SET_PIN', payload: null }); setSnack('PIN удалён'); }}>
+                    Удалить
+                  </Button>
                 )}
-              </ListItem>
+              </ListItemButton>
             </List>
           </CardContent>
         </Card>
