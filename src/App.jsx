@@ -9,6 +9,7 @@ import Analytics from './pages/Analytics';
 import Budgets from './pages/Budgets';
 import Settings from './pages/Settings';
 import PinLock from './components/PinLock';
+import { setupMobileApp } from './capacitor';
 
 function AppWithTheme() {
   const { state } = useFinance();
@@ -17,6 +18,10 @@ function AppWithTheme() {
   useEffect(() => {
     if (!state.pin) setUnlocked(true);
   }, [state.pin]);
+
+  useEffect(() => {
+    setupMobileApp(state.darkMode);
+  }, [state.darkMode]);
 
   const theme = createTheme({
     palette: {
